@@ -1,0 +1,26 @@
+# BiGRU of the video experiment: test frames in one random order minus the original
+# order. The first of the 20 permutations of the evaluation shuffled20; the CI is
+# conditional on it.
+name: video_shuffled_gru
+models:
+  original:
+    model: rwma_mv_gru
+    evaluation: {name: original, options: {frame_order: original, logits: true}}
+  shuffled:
+    model: rwma_mv_gru
+    evaluation:
+      name: shuffled20
+      options: {frame_order: shuffled, shuffle_seed: 0, permutations: 20, logits: true}
+seeds: [0, 1, 2, 3, 4]
+n_folds: 5
+
+descriptive:                        # paired differences with a CI, no test
+  - {a: original, b: shuffled, metric: macro_f1}
+  - {a: original, b: shuffled, metric: auroc}
+prediction_change:
+  - {a: original, b: shuffled}
+same_as_default: [original]         # must equal the plain evaluation byte for byte
+ci_metrics: []
+n_resamples: 2000                   # patient-cluster bootstrap
+bootstrap_seed: 0
+ci: 0.95

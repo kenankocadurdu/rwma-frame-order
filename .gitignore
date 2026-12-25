@@ -1,0 +1,13 @@
+# data, outputs and weights never go into the repository
+/data/
+/runs/
+*.pt
+*.npy
+*.nii.gz
+*.avi
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/

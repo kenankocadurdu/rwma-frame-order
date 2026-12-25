@@ -1,0 +1,3 @@
+role,a,b,metric,seed,diff
+descriptive,original,shuffled,macro_f1,0,-0.0008133532068332894
+descriptive,original,shuffled,auroc,0,0.0005165912518854121

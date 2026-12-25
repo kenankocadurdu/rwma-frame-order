@@ -1,0 +1,22 @@
+# BiGRU after 100 epochs: test frames in one random order minus the original order.
+name: long_shuffled
+models:
+  original:
+    model: rwma_mv_gru
+    evaluation: {name: original, options: {frame_order: original}}
+  shuffled:
+    model: rwma_mv_gru
+    evaluation: {name: shuffled, options: {frame_order: shuffled, shuffle_seed: 0}}
+seeds: [0]
+n_folds: 5
+
+descriptive:                        # paired differences with a CI, no test
+  - {a: original, b: shuffled, metric: macro_f1}
+  - {a: original, b: shuffled, metric: auroc}
+prediction_change:
+  - {a: original, b: shuffled}
+same_as_default: [original]         # must equal the plain evaluation byte for byte
+ci_metrics: []
+n_resamples: 2000                   # patient-cluster bootstrap
+bootstrap_seed: 0
+ci: 0.95

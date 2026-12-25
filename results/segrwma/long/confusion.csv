@@ -1,0 +1,13 @@
+y_true,y_pred,n,group,seed
+0,0,1182,pool,0
+0,1,9,pool,0
+1,0,21,pool,0
+1,1,0,pool,0
+0,0,1187,gru,0
+0,1,4,gru,0
+1,0,21,gru,0
+1,1,0,gru,0
+0,0,1191,unit_prior,0
+0,1,0,unit_prior,0
+1,0,21,unit_prior,0
+1,1,0,unit_prior,0

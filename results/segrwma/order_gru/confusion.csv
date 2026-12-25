@@ -1,0 +1,9 @@
+y_true,y_pred,n,group,seed
+0,0,173,gru,0
+0,1,15,gru,0
+1,0,5,gru,0
+1,1,183,gru,0
+0,0,188,unit_prior,0
+0,1,0,unit_prior,0
+1,0,188,unit_prior,0
+1,1,0,unit_prior,0

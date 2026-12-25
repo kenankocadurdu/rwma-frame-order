@@ -1,0 +1,17 @@
+# Threshold chosen on the validation split of each fold.
+kind: threshold
+name: threshold
+models: {gru: rwma_mv_gru}
+seeds: [0]
+n_folds: 2
+
+validation: {name: validation, options: {}}
+test: {name: original, options: {frame_order: original, logits: true}}
+same_as_default: true
+criterion: macro_f1
+
+ci_metrics: [macro_f1]
+n_resamples: 50
+bootstrap_seed: 0
+ci: 0.95
+require_data_manifest: false

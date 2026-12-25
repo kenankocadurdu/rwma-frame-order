@@ -1,0 +1,12 @@
+# Positive control: is the clip in its original order or shuffled?
+name: order_gru
+models: {gru: rwma_mv_gru}
+seeds: [0]
+n_folds: 2
+scheme: frame_order
+
+ci_metrics: [macro_f1, auroc]
+n_resamples: 50
+bootstrap_seed: 0
+ci: 0.95
+require_data_manifest: false

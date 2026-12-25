@@ -1,0 +1,20 @@
+# R(2+1)D-18: reversed test frames and 20 random orders per clip, compared with the
+# original order. No retraining. Changes are measured in z = log P(abnormal) - log P(normal).
+kind: order
+name: video_frame_order_r2p1d
+model: rwma_mv_r2plus1d
+seeds: [0, 1, 2, 3, 4]
+n_folds: 5
+
+reference: {name: original, options: {frame_order: original, logits: true}}
+perturbations:
+  reversed: {name: reversed, options: {frame_order: reversed, logits: true}}
+  shuffled:
+    name: shuffled20
+    options: {frame_order: shuffled, shuffle_seed: 0, permutations: 20, logits: true}
+same_as_default: true               # the reference equals the plain evaluation
+
+ci_metrics: [macro_f1, auroc]
+n_resamples: 2000                   # patient-cluster bootstrap
+bootstrap_seed: 0
+ci: 0.95

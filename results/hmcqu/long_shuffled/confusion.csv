@@ -1,0 +1,13 @@
+y_true,y_pred,n,group,seed
+0,0,396,original,0
+0,1,114,original,0
+1,0,140,original,0
+1,1,120,original,0
+0,0,397,shuffled,0
+0,1,113,shuffled,0
+1,0,141,shuffled,0
+1,1,119,shuffled,0
+0,0,445,unit_prior,0
+0,1,65,unit_prior,0
+1,0,171,unit_prior,0
+1,1,89,unit_prior,0

@@ -1,0 +1,27 @@
+# R(2+1)D-18 next to pooling and BiGRU. Encoder and pretraining differ from the other two
+# models, so the differences are descriptive: they do not isolate the temporal modeling.
+name: video
+models:
+  pool: rwma_mv_pool
+  gru: rwma_mv_gru
+  r2p1d: rwma_mv_r2plus1d
+distinct_model_params: [r2p1d]
+seeds: [0, 1, 2, 3, 4]
+n_folds: 5
+
+descriptive:                        # paired differences with a CI, no test
+  - {a: gru, b: r2p1d, metric: macro_f1}
+  - {a: gru, b: r2p1d, metric: auroc}
+  - {a: pool, b: r2p1d, metric: macro_f1}
+  - {a: pool, b: r2p1d, metric: auroc}
+  - {a: pool, b: gru, metric: macro_f1}
+  - {a: pool, b: gru, metric: auroc}
+
+ci_metrics: [macro_f1, auroc]
+n_resamples: 2000                   # patient-cluster bootstrap
+bootstrap_seed: 0
+ci: 0.95
+
+subgroups: [colorized, tau]         # descriptive, no CI
+patient_level: true                 # a patient is positive if one evaluable region is
+patient_level_outside: [tau]        # the same table without the HMC-QU-TAU patients

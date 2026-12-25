@@ -1,0 +1,82 @@
+# SegRWMA, 2D videos in three apical views: full config of one run (order-free
+# pooling, seed 0, fold 0). configs/segrwma/experiments.yaml lists what the other runs
+# change. scripts/reproduce.py sets the paths, the seed and the fold.
+name: main
+task: rwma
+seed: 0
+output_dir: runs/segrwma
+
+task_params:
+  anatomy:
+    ontology: rwma-anatomy@v1
+    label_scheme: segrwma18           # the label sheet has 6 walls x 3 levels
+    train_scheme: regions7            # the models predict seven regions
+    eval_schemes: [regions7]
+    primary_scheme: regions7
+    output_map: ase17                 # projection of the regions onto the segments
+    aggregation: any_abnormal         # a region is abnormal if one segment is abnormal
+    min_coverage: 1.0
+    exception_policy: any_abnormal    # no exceptions in this dataset
+  views: [A4C, A2C, A3C]
+  grading: binary
+  clip: {n_frames: 16, sampling: uniform, temporal_jitter: true}
+  loop_policy: first
+  class_weights: balanced             # from the training split only
+  augment: {intensity: 0.1}           # gain +-10%, offset +-5%
+  cache: {enabled: true, root: runs/cache, workers: 6, crop: motion}
+  bootstrap_seed: 0
+  exploratory: true
+  # Fourteen image files hold the label mask instead of the image. Three videos are
+  # frame-by-frame copies of another patient's video. Six patients have no video left.
+  exclude_loops:
+    patient26-2D-A3C: "copy of patient27-2D-A3C"
+    patient26-2D-A4C: "copy of patient27-2D-A4C"
+    patient81-2D-A2C: "label mask instead of the image"
+    patient81-2D-A3C: "label mask instead of the image"
+    patient81-2D-A4C: "label mask instead of the image"
+    patient84-2D-A2C: "label mask instead of the image"
+    patient84-2D-A3C: "label mask instead of the image"
+    patient102-2D-A4C: "copy of patient103-2D-A4C"
+    patient112-2D-A2C: "label mask instead of the image"
+    patient112-2D-A3C: "label mask instead of the image"
+    patient112-2D-A4C: "label mask instead of the image"
+    patient130-2D-A2C: "label mask instead of the image"
+    patient130-2D-A3C: "label mask instead of the image"
+    patient130-2D-A4C: "label mask instead of the image"
+    patient166-2D-A2C: "label mask instead of the image"
+    patient166-2D-A3C: "label mask instead of the image"
+    patient166-2D-A4C: "label mask instead of the image"
+
+data:
+  dataset: segrwma_2d
+  root: data/SegRWMA/extracted_2d     # written by scripts/extract_segrwma_2d.py
+  content_manifest: runs/segrwma/MANIFEST.sha256    # file list and hashes of the data
+  image_size: 112
+  in_channels: 1
+  batch_size: 4
+  num_workers: 4
+  split: {strategy: stratified_kfold, n_folds: 5, fold: 0, val_fraction: 0.2}
+
+model:
+  name: rwma_mv_pool
+  params: {encoder: resnet18, weights: IMAGENET1K_V1}
+
+train:
+  epochs: 100                         # upper limit
+  lr: 0.0003
+  optimizer: adamw
+  loss: masked_ce
+  weight_decay: 0.0001
+  amp: true
+  device: cuda
+  monitor: val_loss
+  monitor_mode: min
+  early_stopping_patience: 10
+
+eval:
+  bootstrap_n: 2000
+
+tracking:
+  backend: none
+  require_clean: true                 # refuses to train with uncommitted code
+  lock_files: [requirements-lock.txt] # hash goes into the run record

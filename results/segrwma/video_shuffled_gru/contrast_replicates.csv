@@ -1,0 +1,11 @@
+role,a,b,metric,seed,diff
+descriptive,original,shuffled,macro_f1,0,0.0004333453763648021
+descriptive,original,shuffled,macro_f1,1,0.0004798312843085073
+descriptive,original,shuffled,macro_f1,2,0.0
+descriptive,original,shuffled,macro_f1,3,0.0006656222792218447
+descriptive,original,shuffled,macro_f1,4,0.0
+descriptive,original,shuffled,auroc,0,0.00011994722322183904
+descriptive,original,shuffled,auroc,1,0.0007996481548118162
+descriptive,original,shuffled,auroc,2,-0.0003398504657950996
+descriptive,original,shuffled,auroc,3,-0.00031985926192468206
+descriptive,original,shuffled,auroc,4,0.0003998240774059081

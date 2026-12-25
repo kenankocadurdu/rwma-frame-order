@@ -1,0 +1,7 @@
+experiment,model,runs,median,min,max,e_star,at_or_after_e_star
+main,pool,25,2.0,1,6,,
+main,gru,25,3.0,1,6,2.0,18.0
+main,frame,25,1.0,1,6,,
+video,r2p1d,25,5.0,1,14,,
+order,gru,5,48.0,39,58,,
+order,r2p1d,5,15.0,1,56,,

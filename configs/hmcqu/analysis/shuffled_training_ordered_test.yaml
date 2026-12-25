@@ -1,0 +1,13 @@
+# R(2+1)D-18 trained on shuffled frames, scored on test frames in their original order (the
+# plain evaluation). These models never saw ordered frames in training. Their result on
+# shuffled test frames, and its difference from the model trained on ordered frames, comes
+# from scripts/shuffled_training.py.
+name: shuffled_training_ordered_test
+models: {r2p1d: rwma_mv_r2plus1d}
+seeds: [0, 1, 2, 3, 4]
+n_folds: 5
+
+ci_metrics: [macro_f1, auroc]
+n_resamples: 2000                   # patient-cluster bootstrap
+bootstrap_seed: 0
+ci: 0.95

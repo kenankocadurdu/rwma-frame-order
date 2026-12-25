@@ -1,0 +1,19 @@
+# Order-free pooling, BiGRU and single frame: 5 replicates of 5-fold cross-validation.
+name: main
+models:                             # name in the tables: model.name
+  pool: rwma_mv_pool
+  gru: rwma_mv_gru
+  frame: rwma_mv_frame
+seeds: [0, 1, 2, 3, 4]
+n_folds: 5
+
+primary: {a: pool, b: gru, metric: macro_f1}      # gru - pool
+family:                             # Holm correction within these three
+  - {a: pool, b: gru, metric: auroc}
+  - {a: frame, b: gru, metric: macro_f1}
+  - {a: frame, b: pool, metric: macro_f1}
+
+ci_metrics: [macro_f1, auroc]
+n_resamples: 2000                   # patient-cluster bootstrap
+bootstrap_seed: 0
+ci: 0.95

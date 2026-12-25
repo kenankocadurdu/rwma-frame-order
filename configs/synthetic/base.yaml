@@ -1,0 +1,53 @@
+# Small synthetic dataset, CPU only: checks that the whole chain runs. The numbers mean
+# nothing.
+name: main
+task: rwma
+seed: 0
+output_dir: runs/synthetic
+
+task_params:
+  anatomy:
+    ontology: rwma-anatomy@v1
+    train_scheme: regions7
+    eval_schemes: [regions7]
+    output_map: ase17
+    aggregation: any_abnormal
+    min_coverage: 1.0
+  views: [A4C, A2C, A3C]
+  grading: binary
+  clip: {n_frames: 6, sampling: uniform}
+  loop_policy: first
+  class_weights: balanced
+
+data:
+  dataset: rwma_synthetic
+  image_size: 24
+  in_channels: 1
+  batch_size: 4
+  num_workers: 0
+  params: {n_patients: 20, abnormal_prob: 0.3, seed: 0}
+  split: {strategy: stratified_kfold, n_folds: 2, fold: 0, val_fraction: 0.2}
+
+model:
+  name: rwma_mv_pool
+  params: {encoder: small_cnn}
+
+train:
+  epochs: 2
+  lr: 0.001
+  optimizer: adamw
+  loss: masked_ce
+  weight_decay: 0.0001
+  amp: false
+  device: cpu
+  monitor: val_loss
+  monitor_mode: min
+  early_stopping_patience: null
+
+eval:
+  bootstrap_n: 50
+
+tracking:
+  backend: none
+  require_clean: true
+  lock_files: [requirements-lock.txt]

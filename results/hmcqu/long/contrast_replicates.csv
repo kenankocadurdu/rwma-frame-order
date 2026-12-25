@@ -1,0 +1,3 @@
+role,a,b,metric,seed,diff
+descriptive,pool,gru,macro_f1,0,0.013601371350467573
+descriptive,pool,gru,auroc,0,0.03886123680241327

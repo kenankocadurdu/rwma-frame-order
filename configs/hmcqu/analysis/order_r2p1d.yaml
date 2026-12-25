@@ -1,0 +1,12 @@
+# Positive control, R(2+1)D-18: is the clip in its original order or shuffled? The control
+# is passed if the lower limit of the 95% CI of the AUROC is above 0.5.
+name: order_r2p1d
+models: {r2p1d: rwma_mv_r2plus1d}
+seeds: [0]
+n_folds: 5
+scheme: frame_order
+
+ci_metrics: [macro_f1, auroc]
+n_resamples: 2000                   # patient-cluster bootstrap
+bootstrap_seed: 0
+ci: 0.95

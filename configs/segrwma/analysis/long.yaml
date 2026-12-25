@@ -1,0 +1,16 @@
+# 100 epochs without early stopping, evaluated at the last epoch. One seed.
+name: long
+models:
+  pool: rwma_mv_pool
+  gru: rwma_mv_gru
+seeds: [0]
+n_folds: 5
+
+descriptive:                        # paired differences with a CI, no test
+  - {a: pool, b: gru, metric: macro_f1}
+  - {a: pool, b: gru, metric: auroc}
+
+ci_metrics: [macro_f1, auroc]
+n_resamples: 2000                   # patient-cluster bootstrap
+bootstrap_seed: 0
+ci: 0.95

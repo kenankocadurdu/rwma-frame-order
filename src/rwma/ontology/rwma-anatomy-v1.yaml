@@ -1,0 +1,147 @@
+# Anatomical unit ontology.
+# The code does not hard-code the number or names of units: schemes, groupings and
+# visibility are read only from this file. A change means a new version file (v2).
+name: rwma-anatomy
+version: 1
+sources:
+  - "Lang RM et al. 2015, ASE/EACVI chamber quantification, Figure 4 (view -> segment)"
+  - "Slivnick JA et al. 2024 (7 regions; a region is abnormal if any of its segments is abnormal)"
+
+schemes:
+  ase17:
+    description: "AHA/ASE 17 segments"
+    units:
+      "1": basal anterior
+      "2": basal anteroseptal
+      "3": basal inferoseptal
+      "4": basal inferior
+      "5": basal inferolateral
+      "6": basal anterolateral
+      "7": mid anterior
+      "8": mid anteroseptal
+      "9": mid inferoseptal
+      "10": mid inferior
+      "11": mid inferolateral
+      "12": mid anterolateral
+      "13": apical anterior
+      "14": apical septal
+      "15": apical inferior
+      "16": apical lateral
+      "17": apex (apical cap)
+    # ASE 2015: the apical cap is not scored for wall motion -> NOT_EVALUABLE
+    not_scored: ["17"]
+  ase16:
+    description: "16 segments for routine wall-motion scoring (ASE 2015)"
+    units:
+      "1": basal anterior
+      "2": basal anteroseptal
+      "3": basal inferoseptal
+      "4": basal inferior
+      "5": basal inferolateral
+      "6": basal anterolateral
+      "7": mid anterior
+      "8": mid anteroseptal
+      "9": mid inferoseptal
+      "10": mid inferior
+      "11": mid inferolateral
+      "12": mid anterolateral
+      "13": apical anterior
+      "14": apical septal
+      "15": apical inferior
+      "16": apical lateral
+  regions7:
+    description: "7 regions: groups of ASE segments"
+    units:
+      Anterior: anterior
+      Anteroseptal: anteroseptal
+      Inferoseptal: inferoseptal
+      Inferior: inferior
+      Posterior: "posterior (ASE: inferolateral)"
+      Lateral: "lateral (ASE: anterolateral)"
+      Apex: "apical level (segments 13-16)"
+  segrwma18:
+    description: "The 18 cells of the SegRWMA labels: 6 walls x basal/mid/apical"
+    units:
+      anterior_basal: anterior basal
+      anterior_mid: anterior mid
+      anterior_apical: anterior apical
+      anteroseptal_basal: anteroseptal basal
+      anteroseptal_mid: anteroseptal mid
+      anteroseptal_apical: anteroseptal apical
+      inferoseptal_basal: inferoseptal basal
+      inferoseptal_mid: inferoseptal mid
+      inferoseptal_apical: inferoseptal apical
+      inferior_basal: inferior basal
+      inferior_mid: inferior mid
+      inferior_apical: inferior apical
+      inferolateral_basal: inferolateral basal
+      inferolateral_mid: inferolateral mid
+      inferolateral_apical: inferolateral apical
+      anterolateral_basal: anterolateral basal
+      anterolateral_mid: anterolateral mid
+      anterolateral_apical: anterolateral apical
+
+# Groupings: "parent unit: [child units]" from a finer to a coarser scheme. A child
+# unit belongs to at most one parent; an unlisted child is not carried over.
+# Derivability is determined by chaining these edges.
+groupings:
+  - from: ase17
+    to: ase16
+    map:
+      "1": ["1"]
+      "2": ["2"]
+      "3": ["3"]
+      "4": ["4"]
+      "5": ["5"]
+      "6": ["6"]
+      "7": ["7"]
+      "8": ["8"]
+      "9": ["9"]
+      "10": ["10"]
+      "11": ["11"]
+      "12": ["12"]
+      "13": ["13"]
+      "14": ["14"]
+      "15": ["15"]
+      "16": ["16"]
+  - from: ase16
+    to: regions7
+    map:
+      Anterior: ["1", "7"]
+      Anteroseptal: ["2", "8"]
+      Inferoseptal: ["3", "9"]
+      Inferior: ["4", "10"]
+      Posterior: ["5", "11"]
+      Lateral: ["6", "12"]
+      Apex: ["13", "14", "15", "16"]
+  - from: segrwma18
+    to: regions7
+    map:
+      Anterior: [anterior_basal, anterior_mid]
+      Anteroseptal: [anteroseptal_basal, anteroseptal_mid]
+      Inferoseptal: [inferoseptal_basal, inferoseptal_mid]
+      Inferior: [inferior_basal, inferior_mid]
+      Posterior: [inferolateral_basal, inferolateral_mid]
+      Lateral: [anterolateral_basal, anterolateral_mid]
+      Apex:
+        - anterior_apical
+        - anteroseptal_apical
+        - inferoseptal_apical
+        - inferior_apical
+        - inferolateral_apical
+        - anterolateral_apical
+
+# Visibility: which unit is seen in which view. Visibility of coarser schemes is
+# derived through the groupings (a parent is seen if one of its children is seen).
+visibility:
+  ase17:
+    A4C: ["3", "9", "14", "16", "12", "6"]      # ASE 2015 Figure 4
+    A2C: ["4", "10", "15", "13", "7", "1"]      # ASE 2015 Figure 4
+    A3C: ["2", "8", "14", "16", "11", "5"]      # ASE 2015 Figure 4
+  segrwma18:
+    A4C: [inferoseptal_basal, inferoseptal_mid, inferoseptal_apical,
+          anterolateral_basal, anterolateral_mid, anterolateral_apical]
+    A2C: [anterior_basal, anterior_mid, anterior_apical,
+          inferior_basal, inferior_mid, inferior_apical]
+    A3C: [anteroseptal_basal, anteroseptal_mid, anteroseptal_apical,
+          inferolateral_basal, inferolateral_mid, inferolateral_apical]

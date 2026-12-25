@@ -1,0 +1,12 @@
+# BiGRU trained on shuffled frames, scored on test frames in their original order (the
+# plain evaluation).
+name: shuffled_training_ordered_test
+models: {gru: rwma_mv_gru}
+seeds: [0]
+n_folds: 2
+
+ci_metrics: [macro_f1, auroc]
+n_resamples: 50
+bootstrap_seed: 0
+ci: 0.95
+require_data_manifest: false
